@@ -12,7 +12,7 @@ const signUpSchema = z.object({
   emailId: z.string().email("Invalid Email"),
  password: z
   .string()
-  .min(5, "Password must be at least 8 characters")
+  .min(5, "Password must be at least 5 characters")
   .regex(/[A-Z]/, "Must contain at least one uppercase letter")
   .regex(/[a-z]/, "Must contain at least one lowercase letter")
   .regex(/[0-9]/, "Must contain at least one number")
@@ -164,42 +164,4 @@ function SignUp() {
   );
 }
 
-
-
-
-
-
 export default SignUp
-
-
-
-
-// function SignUp(){
-
-//     const [name,setName] = useState('');
-//     const [email,setEmail] = useState('');
-//     const [password,setPassword] = useState('');
-//     const [repass,setRepass] = useState('');
-
-//     const handleSubmit = (e)=>{
-//         e.preventDefault();
-
-//         console.log(name,email,password);
-//         if(password!=repass) alert("entered password do not matches, please try again");
-
-//         // data validation
-
-//         // now submit form to backend using axios   
-//     }
-
-//     return(
-//       <form onSubmit={handleSubmit} className=" flex flex-col items-center min-h-screen justify-center gap-y-5 ">
-//         <input type="text" value={name} placeholder="Enter your firstname" onChange={(e) => setName(e.target.value)}/>
-//         <input type="email" value={email} placeholder="Enter your E-mail" onChange={(e) => setEmail(e.target.value)}/>
-//         <input  type="password"  value={password} placeholder="Enter your password"  onChange={(e) => setPassword(e.target.value)}/>
-//         <input  type="password"  value={repass} placeholder="Enter password again"  onChange={(e) => setRepass(e.target.value)}/>
-
-//         <button type="submit">Submit</button>
-//       </form>
-//     )
-// }

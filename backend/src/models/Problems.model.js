@@ -2,7 +2,6 @@ import {mongoose,Schema} from "mongoose";
 import User from '../models/User.model.js';
 
 const problemSchema = new Schema({
-
     title:{
         type:String,
         unique:true,

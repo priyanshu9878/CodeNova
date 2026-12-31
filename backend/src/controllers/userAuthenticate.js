@@ -150,6 +150,7 @@ res.cookie("token", token, {
     }
 }
 
+
 export const deleteProfile = async(req,res)=>{
     try{
         const userId = req.result._id;

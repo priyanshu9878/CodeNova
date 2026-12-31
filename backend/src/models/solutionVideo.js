@@ -9,12 +9,12 @@ const videoSchema = new Schema(
   {
     problemId: {
       type: Schema.Types.ObjectId,
-      ref: "Problem",
+      ref: Problem,
       required: true,
     },
     userId: {
       type: Schema.Types.ObjectId,
-      ref: "User",
+      ref: User,
       required: true,
     },
     cloudinaryPublicId: {

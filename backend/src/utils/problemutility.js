@@ -82,12 +82,14 @@ export const submitToken = async (resultToken) => {
 
       return response.data;
     } catch (error) {
+
       // console.dir(error, { depth: null });
       // console.log("name:", error.name);
       // console.log("message:", error.message);
       // console.log("code:", error.code);
       // console.log("cause:", error.cause);
       // console.log("response:", error.response?.data);
+
       throw error;
     }
   };

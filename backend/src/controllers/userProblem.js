@@ -7,11 +7,8 @@ import SolutionVideo from "../models/solutionVideo.js";
 export const createProblem = async (req, res) => {
   try {
     const {
-      referenceSolution,
-      driverCode,
-      visibleTestCases,
-      helperCode = [],
-    } = req.body;
+      referenceSolution,driverCode,visibleTestCases,helperCode = [],
+       } = req.body;
 
     const getHeader = (language) => {
       switch (language.toLowerCase()) {
@@ -96,7 +93,7 @@ ${driver.code}
       // Submit to Judge0
       const submitResult = await submitBatch(submissions);
 
-      const resultTokens = submitResult.map((item) => item.token);
+      const resultTokens = submitResult.map((item) => item.token); // array of tokens
 
       const testResults = await submitToken(resultTokens);
 
@@ -106,12 +103,14 @@ ${driver.code}
           const decodedStderr = decode(result.stderr);
           const decodedCompileOutput = decode(result.compile_output);
 
+
           // console.error("=== TEST CASE FAILED ===");
           // console.error("Status:", result.status);
           // console.error("Compile Output:\n", decodedCompileOutput);
           // console.error("StdErr:\n", decodedStderr);
           // console.error("StdOut:\n", decodedStdout);
           // console.error("========================");
+
 
           return res.status(400).json({
             message: `Validation failed: ${result.status.description}`,
@@ -288,7 +287,10 @@ export const AllSolvedProblems  = async(req,res) =>{
     const user = await User.findById(userId).populate({
       path:"problemsSolved",
       select: "_id title difficulty tags"
-    });  //  populate ==> jisko refer kr rha hai uski info v lao (like JOIN)
+    });   /*
+    .populate() is like a JOIN in SQL — it replaces those IDs with the actual Problem documents.
+select: "_id title difficulty tags" means: only bring these fields from the Problem collection (don’t send the whole problem object with description, test cases, etc.).
+*/
 
     res.status(200).send(user.problemsSolved);
 
@@ -303,8 +305,8 @@ export const submittedProblem = async (req, res) => {
     const userId = req.result._id;
     const problemId = req.params.id;
 
-    const ans = await Submission.find({ userId, problemId })
-      .sort({ createdAt: -1 });
+    const ans = await Submission.find({userId,problemId})
+      .sort({createdAt: -1});
 
     return res.status(200).json(ans);
 

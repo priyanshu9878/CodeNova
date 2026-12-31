@@ -1,23 +1,30 @@
+
 import { createClient } from "redis";
 import dotenv from "dotenv";
+import { fileURLToPath } from "node:url";
 
-dotenv.config();
+dotenv.config({
+    path: fileURLToPath(new URL("../../.env", import.meta.url))
+});
+
+const host = process.env.REDIS_HOST_ID;
+const password = process.env.REDIS_PASSWORD;
+
+if (!host || !password) {
+    throw new Error("Redis host or password is missing");
+}
 
 export const RedisClient = createClient({
-    username: "default",
-    password: process.env.REDIS_PASSWORD,
+    username: process.env.REDIS_USERNAME || "default",
+    password,
     socket: {
-        host: process.env.REDIS_HOST_ID,
-        port: 15976
+        host,
+        port: 16576
     }
 });
 
 RedisClient.on("error", (err) => {
-    console.error("Redis Error:", err);
-});
-
-RedisClient.on("connect", () => {
-    console.log("Redis Connected");
+    console.error("Redis Client Error:", err.message);
 });
 
 RedisClient.on("ready", () => {
@@ -28,14 +35,13 @@ export const connectRedis = async () => {
     try {
         await RedisClient.connect();
 
-        // Temporary activity check
         await RedisClient.set("activity_check", "CodeNova active");
 
         const result = await RedisClient.get("activity_check");
 
         console.log("Redis Activity Check:", result);
-
     } catch (error) {
         console.error("Redis Connection Failed:", error);
+        throw error;
     }
 };

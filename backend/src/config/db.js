@@ -1,14 +1,16 @@
 import dns from "node:dns";
 import mongoose from "mongoose";
-import dotenv from "dotenv";
 
-dotenv.config();
-
-// Force Node to use Google DNS
 dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 async function main() {
-    await mongoose.connect(process.env.MONGODB_URI);
+    const uri = process.env.MONGODB_URI;
+
+    if (!uri) {
+        throw new Error("MONGODB_URI is missing");
+    }
+
+    await mongoose.connect(uri);
 }
 
 export default main;

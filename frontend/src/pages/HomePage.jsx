@@ -28,8 +28,8 @@ setProblems(data.problems || []);
 setTotalPages(data.totalPages);
 
 
-        console.log(data);
-      console.log(Array.isArray(data));
+      //   console.log(data);
+      // console.log(Array.isArray(data));
 
 
       } catch (error) {
@@ -41,7 +41,7 @@ setTotalPages(data.totalPages);
       try {
         const { data } = await axiosClient.get('/problem/problemSolvedByUser');
         setSolvedProblems(data);
-        console.log(problems);
+       // console.log(problems);
       } catch (error) {
         console.error('Error fetching solved problems:', error);
       }

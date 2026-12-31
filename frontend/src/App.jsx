@@ -26,9 +26,9 @@ function App() {
   if (loading) {
   return <div>Loading...</div>;
 }
-  console.log("isAuthenticated:", isAuthenticated);
-console.log("user:", user);
-console.log("role:", user?.role);
+//   console.log("isAuthenticated:", isAuthenticated);
+// console.log("user:", user);
+// console.log("role:", user?.role);
 
   return (
     <>
@@ -54,5 +54,3 @@ console.log("role:", user?.role);
     </>
   )
 }
-
-export default App

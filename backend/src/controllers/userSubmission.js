@@ -22,7 +22,7 @@ const getHeader = (language) => {
 };
 
 export const userSubmission = async (req,res)=>{
-    console.log("SUBMIT HIT");
+  //  console.log("SUBMIT HIT");
     try{
 
         const userId = req.result._id;
@@ -70,12 +70,12 @@ ${code}
 ${driver.code}
 `;
 
-console.log("========== EXECUTABLE CODE ==========");
-console.log(executableCode);
-console.log("=====================================");
-console.log("========== EXECUTABLE CODE ==========");
-console.log(executableCode);
-console.log("=====================================");
+// console.log("========== EXECUTABLE CODE ==========");
+// console.log(executableCode);
+// console.log("=====================================");
+// console.log("========== EXECUTABLE CODE ==========");
+// console.log(executableCode);
+// console.log("=====================================");
 
 
 const submissions = problem.hiddenTestCases.map(testCase => ({
@@ -104,9 +104,9 @@ const formattedResults = testResult.map(tc => ({
     expected_output: decode(tc.expected_output)
 }));
 
-console.log("========== JUDGE0 RESULT ==========");
-console.log(JSON.stringify(formattedResults, null, 2));
-console.log("==================================");
+// console.log("========== JUDGE0 RESULT ==========");
+// console.log(JSON.stringify(formattedResults, null, 2));
+// console.log("==================================");
 
 //      console.log("Judge0 Submit Result:");
 // console.log(JSON.stringify(testResult, null, 2));
@@ -148,14 +148,14 @@ console.log("==================================");
 }
 
 
-     console.log({
-    status,
-    testCasesPassed,
-    total: problem.hiddenTestCases.length,
-    runtime,
-    memory,
-    errorMessage
-});
+//      console.log({
+//     status,
+//     testCasesPassed,
+//     total: problem.hiddenTestCases.length,
+//     runtime,
+//     memory,
+//     errorMessage
+// });
     res.status(201).send(submittedResult);
 
     }catch(error){
@@ -164,7 +164,7 @@ console.log("==================================");
 }
 
 export const runCode = async (req, res) => {
-     console.log("RUN CODE HIT");
+    // console.log("RUN CODE HIT");
     try {
         const userId = req.result._id;
         const problemId = req.params.id.trim();
@@ -206,9 +206,9 @@ ${code}
 ${driver.code}
 `;
 
-        console.log("========== EXECUTABLE CODE ==========");
-        console.log(executableCode);
-        console.log("=====================================");
+        // console.log("========== EXECUTABLE CODE ==========");
+        // console.log(executableCode);
+        // console.log("=====================================");
 
         const submissions = problem.visibleTestCases.map(testCase => ({
             source_code: executableCode,
@@ -234,9 +234,9 @@ ${driver.code}
             expected_output: decode(tc.expected_output)
         }));
 
-        console.log("========== JUDGE0 RESULT ==========");
-        console.log(JSON.stringify(formattedResults, null, 2));
-        console.log("===================================");
+        // console.log("========== JUDGE0 RESULT ==========");
+        // console.log(JSON.stringify(formattedResults, null, 2));
+        // console.log("===================================");
 
         const success = formattedResults.every(tc => tc.status.id === 3);
 
