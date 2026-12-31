@@ -53,29 +53,29 @@ Explore the CodeNova interface and its key features.
   <tr>
     <td width="50%" align="center">
       <strong>Sign Up</strong><br>
-      <img src="assets/Screenshot%202026-12-31%20165910.png" alt="CodeNova sign-up page" width="100%">
+      <img src="assets/Screenshot%202026-12-31%20165622.png" alt="CodeNova sign-up page" width="100%">
     </td>
     <td width="50%" align="center">
       <strong>Problems Dashboard</strong><br>
-      <img src="assets/Screenshot%202026-12-31%20165843.png" alt="CodeNova problems dashboard" width="100%">
+      <img src="assets/Screenshot%202026-12-31%20165649.png" alt="CodeNova problems dashboard" width="100%">
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center">
       <strong>Problem Description and Code Editor</strong><br>
-      <img src="assets/Screenshot%202026-12-31%20165823.png" alt="CodeNova problem description and code editor" width="100%">
+      <img src="assets/Screenshot%202026-12-31%20165712.png" alt="CodeNova problem description and code editor" width="100%">
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center">
       <strong>Editorial and Video Explanation</strong><br>
-      <img src="assets/Screenshot%202026-12-31%20165743.png" alt="CodeNova editorial and video explanation" width="100%">
+      <img src="assets/Screenshot%202026-12-31%20165731.png" alt="CodeNova editorial and video explanation" width="100%">
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center">
       <strong>AI Coding Assistant — Codey</strong><br>
-      <img src="assets/Screenshot%202026-12-31%20165731.png" alt="CodeNova AI coding assistant" width="100%">
+      <img src="assets/Screenshot%202026-12-31%20165743.png" alt="CodeNova AI coding assistant" width="100%">
     </td>
   </tr>
 </table>
@@ -86,17 +86,17 @@ Explore the CodeNova interface and its key features.
   <tr>
     <td colspan="2" align="center">
       <strong>Admin Panel</strong><br>
-      <img src="assets/Screenshot%202026-12-31%20165712.png" alt="CodeNova admin panel" width="100%">
+      <img src="assets/Screenshot%202026-12-31%20165823.png" alt="CodeNova admin panel" width="100%">
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
       <strong>Delete Problems</strong><br>
-      <img src="assets/Screenshot%202026-12-31%20165649.png" alt="CodeNova delete problems page" width="100%">
+      <img src="assets/Screenshot%202026-12-31%20165843.png" alt="CodeNova delete problems page" width="100%">
     </td>
     <td width="50%" align="center">
       <strong>Video Upload and Management</strong><br>
-      <img src="assets/Screenshot%202026-12-31%20165622.png" alt="CodeNova video upload and delete page" width="100%">
+      <img src="assets/Screenshot%202026-12-31%20165910.png" alt="CodeNova video upload and delete page" width="100%">
     </td>
   </tr>
 </table>
